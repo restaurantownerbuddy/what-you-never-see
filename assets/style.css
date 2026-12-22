@@ -1,0 +1,161 @@
+/* ============ What You Never See at a Restaurant — site styles ============
+   Built from the approved Homepage Mock v3. THE RULE: the page is pictured
+   rooms. body and every section show a rendered scene image, edge to edge.
+   The only colored things CSS makes are small physical OBJECTS that sit
+   inside the pictures: a brass plaque, a paper note, a menu card, a
+   chalkboard, a wax seal. No solid color fields on body/sections, ever. */
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{font-family:Georgia,'Times New Roman',serif;color:#2b2118;}
+h1,h2,h3,.bebas{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-weight:400;letter-spacing:.04em;}
+a{color:inherit;}
+
+section{position:relative;overflow:hidden;margin:0;padding:0;line-height:0;}
+section .scene{position:absolute;inset:0;width:100%;height:100%;display:block;}
+section .scene img{width:100%;height:100%;object-fit:cover;display:block;}
+.inner{position:relative;line-height:1.45;max-width:1180px;margin:0 auto;padding:56px 22px;}
+
+/* ---------- OBJECTS (the only things CSS is allowed to "make") ---------- */
+.plaque{ /* a brass plaque screwed to the wall */
+  display:inline-block;color:#f3dfae;text-align:center;
+  background:radial-gradient(circle at 35% 30%, #8a6a1f, #5e4712 70%);
+  border:2px solid #3d2c07;border-radius:6px;
+  box-shadow:0 3px 10px rgba(0,0,0,.55), inset 0 1px 2px rgba(255,240,190,.5);
+  padding:10px 20px;text-shadow:0 1px 1px rgba(0,0,0,.6);
+}
+.plaque .screws{letter-spacing:.9em;opacity:.7;font-size:9px;}
+.paper{ /* a sheet of paper / menu card / letter, pinned or clipped */
+  background:#fdf6e3;color:#33302a;border:1px solid #d8c9a3;border-radius:2px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);
+  padding:30px 34px;position:relative;
+}
+.paper::before{ /* the pin */
+  content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%, #f0564f, #a3161c 60%, #7e1015);
+  box-shadow:0 2px 5px rgba(0,0,0,.55);
+}
+.chalk{ /* a framed chalkboard leaning in the room */
+  background:#26332c;color:#f2ead2;border:10px solid #6d4c2a;border-radius:4px;
+  box-shadow:0 16px 36px rgba(0,0,0,.55);padding:26px 30px;
+}
+.chalk h3{color:#f6dd8d;}
+.drafttag{display:inline-block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  background:#a3161c;color:#ffe9d6;padding:4px 10px;border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,.5);}
+.sealbtn{ /* the subscribe button is a wax seal stamped on the letter */
+  display:inline-block;border:none;cursor:pointer;color:#ffe9d6;font-family:inherit;
+  background:radial-gradient(circle at 36% 30%, #f0564f, #a3161c 55%, #7e1015);
+  border-radius:50%;width:96px;height:96px;font-size:15px;letter-spacing:.06em;
+  box-shadow:0 4px 10px rgba(0,0,0,.5);transform:rotate(-7deg);
+}
+
+/* ---------- HERO ---------- */
+.hero{min-height:108vh;}
+.hero .inner{display:flex;flex-direction:column;align-items:center;padding-top:30px;}
+.estline{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;}
+.hostframe{ /* the host's portrait, in a tall arched wooden frame hung in the doorway */
+  margin-top:34px;width:min(340px,72vw);border:12px solid #5d3f1e;border-bottom-width:16px;
+  border-radius:190px 190px 6px 6px;overflow:hidden;line-height:0;
+  box-shadow:0 24px 50px rgba(0,0,0,.65);
+}
+.hostframe img{width:100%;display:block;}
+.hostcap{margin-top:14px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;}
+.byline{margin-top:16px;font-size:16.5px;}
+.byline b{font-size:19px;}
+.filmboard{margin-top:36px;max-width:520px;text-align:left;}
+.filmboard h3{margin:0 0 8px;font-size:24px;}
+.filmboard p{margin:6px 0;font-size:15.5px;}
+.filmboard .meta{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;}
+
+/* ---------- THRESHOLD (plaque + principles, on the 3 PM room) ---------- */
+.threshold{min-height:96vh;}
+.threshold .inner{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start;padding-top:74px;}
+.threshold .plaque{display:block;flex:1 1 430px;text-align:left;padding:30px 34px;}
+.threshold .plaque h2{margin:0 0 12px;font-size:27px;color:#f6dd8d;text-align:center;}
+.threshold .plaque p{font-size:16.5px;line-height:1.65;margin:0;}
+.threshold .plaque .foot{margin-top:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-align:center;opacity:.85;}
+.threshold .paper{flex:1 1 400px;transform:rotate(1.2deg);margin-top:22px;}
+.threshold .paper h3{margin:0 0 10px;font-size:24px;color:#243C39;}
+.threshold .paper p{font-size:16px;line-height:1.65;margin:0;}
+.threshold .paper .foot{margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a6a4d;}
+.stepnote{width:100%;text-align:center;}
+.stepnote span{display:inline-block;font-style:italic;font-size:16px;color:#fff8ea;
+  text-shadow:0 1px 3px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.7);}
+
+/* ---------- HALLWAY (the four scenes are the doors) ---------- */
+.hallway{min-height:78vh;}
+.hallway .inner{padding-top:44px;}
+.halltitle{text-align:center;margin-bottom:26px;}
+.doors{display:flex;flex-wrap:wrap;gap:18px;}
+.door{flex:1 1 220px;text-decoration:none;line-height:1.35;border:9px solid #5d3f1e;border-radius:120px 120px 4px 4px;
+  overflow:hidden;box-shadow:0 18px 38px rgba(0,0,0,.6);display:block;background:none;}
+.door picture{display:block;line-height:0;}
+.door img{width:100%;height:210px;object-fit:cover;display:block;}
+.door .glass{display:block;text-align:center;padding:12px 10px 14px;color:#fdf3d8;
+  background:rgba(24,18,10,.62);box-shadow:inset 0 1px 0 rgba(255,240,190,.25);}
+.door .no{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#f6dd8d;display:block;}
+.door .nm{font-family:'Bebas Neue','Arial Narrow',sans-serif;font-size:21px;letter-spacing:.05em;display:block;margin-top:3px;}
+
+/* ---------- TONIGHT'S PIECE (menu card on the 3 PM room) ---------- */
+.tonight{min-height:100vh;}
+.tonight .inner{display:flex;justify-content:flex-start;padding-top:70px;}
+.menucard{max-width:560px;transform:rotate(-.6deg);}
+.menucard .kicker{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#8a6a1f;text-align:center;}
+.menucard .from{text-align:center;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4d;margin-top:8px;}
+.menucard h2{font-size:clamp(38px,5vw,56px);color:#243C39;line-height:.98;margin:14px 0 4px;text-align:center;}
+.menucard h2 a{text-decoration:none;}
+.menucard .sub{font-style:italic;font-size:18px;color:#5c4f43;text-align:center;margin-bottom:14px;}
+.menucard p{font-size:16.5px;line-height:1.65;color:#3d342c;}
+.listenrow{text-align:center;margin-top:20px;}
+.listen{display:inline-block;text-decoration:none;font-size:15px;padding:12px 22px;}
+.readlink{display:inline-block;margin-left:10px;font-size:15px;}
+.menucard .closing{margin-top:18px;text-align:center;font-style:italic;font-size:16.5px;color:#243C39;}
+
+/* ---------- THE ROOMS (each room is its own picture) ---------- */
+.roomsec{min-height:96vh;}
+.roomsec .inner{display:flex;padding-top:64px;}
+.roomsec.right .inner{justify-content:flex-end;}
+.roomcard{max-width:520px;}
+.roomcard .rno{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:#f6dd8d;}
+.roomcard .objs{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:4px;}
+.roomcard h2{font-size:clamp(32px,4.4vw,48px);line-height:.98;margin:12px 0 10px;color:#fdf3d8;}
+.roomcard p{font-size:16px;line-height:1.62;margin:0;}
+.latest{margin-top:18px;transform:rotate(-1deg);padding:16px 20px;max-width:420px;}
+.latest .lh{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8a6a1f;}
+.latest .lt{font-size:15.5px;margin-top:5px;color:#33302a;}
+.latest .lt a{text-decoration:none;border-bottom:1px solid #b39b5e;}
+
+/* ---------- AT CLOSE (text lives in the picture's own quiet) ---------- */
+.close{min-height:100vh;}
+.close .inner{display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;padding-bottom:64px;}
+.close .over{max-width:640px;color:#fdf3d8;text-shadow:0 1px 4px rgba(0,0,0,.95), 0 0 22px rgba(0,0,0,.85);}
+.close .over .kick{font-style:italic;font-size:17px;}
+.close .over h2{font-size:clamp(30px,4.2vw,46px);line-height:1.02;margin:10px 0;}
+.close .over p{font-size:16.5px;line-height:1.6;margin:0 0 14px;}
+.close .over a{font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#f6dd8d;}
+
+/* ---------- THE VISITORS' BOOK ---------- */
+.mailbox{min-height:96vh;}
+.mailbox .inner{display:flex;flex-direction:column;align-items:center;padding-top:70px;}
+.letter{max-width:600px;width:100%;text-align:center;}
+.letter h2{font-size:clamp(32px,4.4vw,46px);color:#243C39;margin:8px 0 6px;}
+.letter p{font-size:16.5px;line-height:1.6;color:#3d342c;}
+.letter .row{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px;}
+.letter input{font-family:inherit;font-size:16.5px;color:#33302a;border:none;border-bottom:2px solid #b39b5e;
+  background:transparent;padding:8px 4px;width:250px;}
+.letter input:focus{outline:none;border-bottom-color:#243C39;}
+.letter .subnote{margin-top:16px;font-size:13.5px;color:#7a6a4d;}
+.colophon{margin-top:30px;font-size:13.5px;}
+.fineprint{margin-top:12px;font-size:12px;color:#fdf3d8;text-shadow:0 1px 3px rgba(0,0,0,.9);text-align:center;line-height:1.5;}
+
+/* ---------- A PIECE (post page) ---------- */
+.posthead{min-height:52vh;}
+.posthead .inner{display:flex;flex-direction:column;align-items:center;padding-top:34px;}
+.backlink{text-decoration:none;font-size:13px;letter-spacing:.18em;text-transform:uppercase;}
+.postroom{min-height:100vh;}
+.postroom .inner{display:flex;justify-content:center;padding-top:70px;padding-bottom:70px;}
+.postcard{max-width:760px;width:100%;}
+.postcard .kicker{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#8a6a1f;text-align:center;}
+.postcard h1{font-size:clamp(40px,6vw,64px);color:#243C39;line-height:.98;margin:14px 0 6px;text-align:center;}
+.postcard .sub{font-style:italic;font-size:19px;color:#5c4f43;text-align:center;margin-bottom:22px;}
+.postcard p{font-size:17.5px;line-height:1.75;color:#3d342c;margin:0 0 18px;}
+.postcard .backrow{text-align:center;margin-top:28px;}

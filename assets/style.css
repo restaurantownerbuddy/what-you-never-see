@@ -54,7 +54,8 @@ section .scene img{width:100%;height:100%;object-fit:cover;display:block;}
 .estline{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;}
 .byline{margin-top:16px;font-size:16.5px;}
 .byline b{font-size:19px;}
-.filmboard{margin:0 auto;max-width:560px;text-align:left;}
+.filmboard{margin-top:auto;align-self:flex-end;max-width:400px;text-align:left;}
+@media (max-width:700px){.filmboard{align-self:center;max-width:520px;}}
 .filmboard video{width:100%;display:block;border-radius:4px;margin-bottom:12px;background:#000;}
 .filmboard h3{margin:0 0 8px;font-size:24px;}
 .filmboard p{margin:6px 0;font-size:15.5px;}
@@ -153,4 +154,3 @@ section .scene img{width:100%;height:100%;object-fit:cover;display:block;}
 .postcard .sub{font-style:italic;font-size:19px;color:#5c4f43;text-align:center;margin-bottom:22px;}
 .postcard p{font-size:17.5px;line-height:1.75;color:#3d342c;margin:0 0 18px;}
 .postcard .backrow{text-align:center;margin-top:28px;}
-.screening .inner{display:flex;justify-content:center;padding-top:76px;padding-bottom:76px;}
